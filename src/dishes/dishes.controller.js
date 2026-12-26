@@ -12,6 +12,30 @@ function list(request, response) {
   response.status(200).json({ data: dishes });
 }
 
+// Validation middleware to check if the dish data is valid
+function hasValidDish(request, response, next) {
+  const data = request.body && request.body.data;
+
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    return next({ status: 400, message: "Dish data is required." });
+  }
+
+  for (const field of ["name", "description", "image_url"]) {
+    if (typeof data[field] !== "string" || data[field].trim() === "") {
+      return next({ status: 400, message: `${field} is required.` });
+    }
+  }
+
+  if (typeof data.price !== "number" || data.price <= 0) {
+    return next({
+      status: 400,
+      message: "price must be a number greater than zero.",
+    });
+  }
+
+  next();
+}
+
 function create(request, response) {
   const dish = {
     ...request.body.data,
@@ -25,4 +49,5 @@ function create(request, response) {
 module.exports = {
   list,
   create,
+  hasValidDish,
 };
