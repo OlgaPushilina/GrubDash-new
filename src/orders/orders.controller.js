@@ -12,6 +12,18 @@ function list(request, response) {
   response.status(200).json({ data: orders });
 }
 
+function create(request, response) {
+  const order = {
+    ...request.body.data,
+    id: nextId(),
+    status: "pending",
+  };
+
+  orders.push(order);
+  response.status(201).json({ data: order });
+}
+
 module.exports = {
   list,
+  create,
 };
