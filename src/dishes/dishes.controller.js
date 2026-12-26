@@ -12,6 +12,17 @@ function list(request, response) {
   response.status(200).json({ data: dishes });
 }
 
+function create(request, response) {
+  const dish = {
+    ...request.body.data,
+    id: nextId(),
+  };
+
+  dishes.push(dish);
+  response.status(201).json({ data: dish });
+}
+
 module.exports = {
   list,
+  create,
 };
