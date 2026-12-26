@@ -23,6 +23,20 @@ function orderExists(request, response, next) {
   next();
 }
 
+function hasMatchingId(request, response, next) {
+  const { id } = request.body.data;
+
+  // ID may be omitted or empty; a non-empty ID must match the URL.
+  if (id && id !== request.params.orderId) {
+    return next({
+      status: 400,
+      message: `Order id ${id} does not match the route id.`,
+    });
+  }
+
+  next();
+}
+
 // Handlers
 function list(request, response) {
   response.status(200).json({ data: orders });
@@ -57,6 +71,7 @@ function update(request, response) {
 
 module.exports = {
   orderExists,
+  hasMatchingId,
   list,
   create,
   read,

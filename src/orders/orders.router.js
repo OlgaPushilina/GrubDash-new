@@ -8,6 +8,6 @@ router.route("/").get(controller.list).post(controller.create);
 router
   .route("/:orderId")
   .get(controller.orderExists, controller.read)
-  .put(controller.orderExists, controller.update);
+  .put(controller.orderExists, controller.hasMatchingId, controller.update);
 
 module.exports = router;
