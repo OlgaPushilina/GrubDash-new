@@ -23,7 +23,12 @@ function create(request, response) {
   response.status(201).json({ data: order });
 }
 
+function read(request, response) {
+  response.status(200).json({ data: request.order });
+}
+
 module.exports = {
   list,
   create,
+  read,
 };
