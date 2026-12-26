@@ -23,6 +23,7 @@ function orderExists(request, response, next) {
   next();
 }
 
+// Handlers
 function list(request, response) {
   response.status(200).json({ data: orders });
 }
@@ -42,9 +43,22 @@ function read(request, response) {
   response.status(200).json({ data: request.order });
 }
 
+function update(request, response) {
+  const updatedOrder = {
+    ...request.body.data,
+    id: request.params.orderId,
+  };
+
+  const index = orders.indexOf(request.order);
+  orders[index] = updatedOrder;
+
+  response.status(200).json({ data: updatedOrder });
+}
+
 module.exports = {
   orderExists,
   list,
   create,
   read,
+  update,
 };

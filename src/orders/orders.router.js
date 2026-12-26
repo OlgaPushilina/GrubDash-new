@@ -4,6 +4,10 @@ const controller = require("./orders.controller");
 // TODO: Implement the /orders routes needed to make the tests pass
 
 router.route("/").get(controller.list).post(controller.create);
-router.route("/:orderId").get(controller.orderExists, controller.read);
+
+router
+  .route("/:orderId")
+  .get(controller.orderExists, controller.read)
+  .put(controller.orderExists, controller.update);
 
 module.exports = router;
