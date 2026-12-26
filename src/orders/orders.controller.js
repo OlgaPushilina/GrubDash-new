@@ -8,6 +8,21 @@ const nextId = require("../utils/nextId");
 
 // TODO: Implement the /orders handlers needed to make the tests pass
 
+// Validation middleware
+function orderExists(request, response, next) {
+  const order = orders.find((item) => item.id === request.params.orderId);
+
+  if (!order) {
+    return next({
+      status: 404,
+      message: `Order ${request.params.orderId} not found.`,
+    });
+  }
+
+  request.order = order;
+  next();
+}
+
 function list(request, response) {
   response.status(200).json({ data: orders });
 }
@@ -28,6 +43,7 @@ function read(request, response) {
 }
 
 module.exports = {
+  orderExists,
   list,
   create,
   read,
