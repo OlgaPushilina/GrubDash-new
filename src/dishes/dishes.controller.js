@@ -46,8 +46,21 @@ function create(request, response) {
   response.status(201).json({ data: dish });
 }
 
+function update(request, response) {
+  const updatedDish = {
+    ...request.body.data,
+    id: request.params.dishId,
+  };
+
+  const index = dishes.indexOf(request.dish);
+  dishes[index] = updatedDish;
+
+  response.status(200).json({ data: updatedDish });
+}
+
 module.exports = {
   list,
   create,
   hasValidDish,
+  update,
 };

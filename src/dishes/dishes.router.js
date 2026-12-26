@@ -8,4 +8,6 @@ router
   .get(controller.list)
   .post(controller.hasValidDish, controller.create);
 
+router.route("/:dishId").put(controller.hasValidDish, controller.update);
+
 module.exports = router;
