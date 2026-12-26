@@ -84,6 +84,10 @@ function update(request, response) {
   response.status(200).json({ data: updatedDish });
 }
 
+function read(request, response) {
+  response.status(200).json({ data: request.dish });
+}
+
 module.exports = {
   hasValidDish,
   dishExists,
@@ -91,4 +95,5 @@ module.exports = {
   list,
   create,
   update,
+  read,
 };

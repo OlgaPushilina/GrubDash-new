@@ -15,6 +15,7 @@ router
     controller.hasValidDish,
     controller.hasMatchingId,
     controller.update,
-  );
+  )
+  .get(controller.dishExists, controller.read);
 
 module.exports = router;
