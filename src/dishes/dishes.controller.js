@@ -8,11 +8,7 @@ const nextId = require("../utils/nextId");
 
 // TODO: Implement the /dishes handlers needed to make the tests pass
 
-function list(request, response) {
-  response.status(200).json({ data: dishes });
-}
-
-// Validation middleware to check if the dish data is valid
+// Validation middleware
 function hasValidDish(request, response, next) {
   const data = request.body && request.body.data;
 
@@ -34,6 +30,36 @@ function hasValidDish(request, response, next) {
   }
 
   next();
+}
+
+function dishExists(request, response, next) {
+  const dish = dishes.find((item) => item.id === request.params.dishId);
+
+  if (!dish) {
+    return next({ status: 404, message: "Dish not found." });
+  }
+
+  request.dish = dish;
+  next();
+}
+
+function hasMatchingId(request, response, next) {
+  const { id } = request.body.data;
+
+  // The request may omit id or send an empty value.
+  if (id && id !== request.params.dishId) {
+    return next({
+      status: 400,
+      message: `Dish id ${id} does not match the route id.`,
+    });
+  }
+
+  next();
+}
+
+// Handlers
+function list(request, response) {
+  response.status(200).json({ data: dishes });
 }
 
 function create(request, response) {
@@ -59,8 +85,10 @@ function update(request, response) {
 }
 
 module.exports = {
+  hasValidDish,
+  dishExists,
+  hasMatchingId,
   list,
   create,
-  hasValidDish,
   update,
 };
