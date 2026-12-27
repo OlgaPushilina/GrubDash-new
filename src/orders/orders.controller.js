@@ -176,7 +176,7 @@ function update(request, response) {
 }
 
 function destroy(request, response) {
-  const index = orders.indexOf(request.order);
+  const index = orders.indexOf(response.locals.order);
   orders.splice(index, 1);
 
   response.status(204).end();
