@@ -1,5 +1,6 @@
 const router = require("express").Router();
 const controller = require("./orders.controller");
+const methodNotAllowed = require("../errors/methodNotAllowed");
 
 // TODO: Implement the /orders routes needed to make the tests pass
 
@@ -13,7 +14,8 @@ const validations = [
 router
   .route("/")
   .get(controller.list)
-  .post(...validations, controller.create);
+  .post(...validations, controller.create)
+  .all(methodNotAllowed);
 
 router
   .route("/:orderId")
@@ -26,6 +28,7 @@ router
     controller.isNotDelivered,
     controller.update,
   )
-  .delete(controller.orderExists, controller.isPending, controller.destroy);
+  .delete(controller.orderExists, controller.isPending, controller.destroy)
+  .all(methodNotAllowed);
 
 module.exports = router;
