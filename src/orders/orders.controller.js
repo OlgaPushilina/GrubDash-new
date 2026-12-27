@@ -37,6 +37,17 @@ function hasMatchingId(request, response, next) {
   next();
 }
 
+function isPending(request, response, next) {
+  if (request.order.status !== "pending") {
+    return next({
+      status: 400,
+      message: "Order must have a pending status to be deleted.",
+    });
+  }
+
+  next();
+}
+
 // Handlers
 function list(request, response) {
   response.status(200).json({ data: orders });
@@ -79,6 +90,7 @@ function destroy(request, response) {
 module.exports = {
   orderExists,
   hasMatchingId,
+  isPending,
   list,
   create,
   read,

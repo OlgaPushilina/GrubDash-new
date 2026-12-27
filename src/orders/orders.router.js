@@ -9,6 +9,6 @@ router
   .route("/:orderId")
   .get(controller.orderExists, controller.read)
   .put(controller.orderExists, controller.hasMatchingId, controller.update)
-  .delete(controller.orderExists, controller.destroy);
+  .delete(controller.orderExists, controller.isPending, controller.destroy);
 
 module.exports = router;
