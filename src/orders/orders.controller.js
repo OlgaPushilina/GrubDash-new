@@ -19,7 +19,7 @@ function orderExists(request, response, next) {
     });
   }
 
-  request.order = order;
+  response.locals.order = order;
   next();
 }
 
@@ -38,7 +38,7 @@ function hasMatchingId(request, response, next) {
 }
 
 function isPending(request, response, next) {
-  if (request.order.status !== "pending") {
+  if (response.locals.order.status !== "pending") {
     return next({
       status: 400,
       message: "An order cannot be deleted unless it is pending.",
@@ -135,7 +135,7 @@ function hasValidStatus(request, response, next) {
 }
 
 function isNotDelivered(request, response, next) {
-  if (request.order.status === "delivered") {
+  if (response.locals.order.status === "delivered") {
     return next({
       status: 400,
       message: "A delivered order cannot be changed",
@@ -162,7 +162,7 @@ function create(request, response) {
 }
 
 function read(request, response) {
-  response.status(200).json({ data: request.order });
+  response.status(200).json({ data: response.locals.order });
 }
 
 function update(request, response) {
@@ -171,7 +171,7 @@ function update(request, response) {
     id: request.params.orderId,
   };
 
-  const index = orders.indexOf(request.order);
+  const index = orders.indexOf(response.locals.order);
   orders[index] = updatedOrder;
 
   response.status(200).json({ data: updatedOrder });

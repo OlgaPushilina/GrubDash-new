@@ -39,7 +39,7 @@ function dishExists(request, response, next) {
     return next({ status: 404, message: "Dish not found." });
   }
 
-  request.dish = dish;
+  response.locals.dish = dish;
   next();
 }
 
@@ -78,14 +78,14 @@ function update(request, response) {
     id: request.params.dishId,
   };
 
-  const index = dishes.indexOf(request.dish);
+  const index = dishes.indexOf(response.locals.dish);
   dishes[index] = updatedDish;
 
   response.status(200).json({ data: updatedDish });
 }
 
 function read(request, response) {
-  response.status(200).json({ data: request.dish });
+  response.status(200).json({ data: response.locals.dish });
 }
 
 module.exports = {
