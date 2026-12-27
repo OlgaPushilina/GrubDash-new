@@ -30,7 +30,7 @@ function hasMatchingId(request, response, next) {
   if (id && id !== request.params.orderId) {
     return next({
       status: 400,
-      message: `Order id ${id} does not match the route id.`,
+      message: `Order id does not match route id. Order: ${id}, Route: ${request.params.orderId}.`,
     });
   }
 
@@ -41,7 +41,7 @@ function isPending(request, response, next) {
   if (request.order.status !== "pending") {
     return next({
       status: 400,
-      message: "Order must have a pending status to be deleted.",
+      message: "An order cannot be deleted unless it is pending.",
     });
   }
 
@@ -110,6 +110,41 @@ function hasValidQuantities(request, response, next) {
   next();
 }
 
+function hasValidStatus(request, response, next) {
+  const data = request.body && request.body.data;
+  const validStatuses = [
+    "pending",
+    "preparing",
+    "out-for-delivery",
+    "delivered",
+  ];
+
+  if (
+    !data ||
+    typeof data.status !== "string" ||
+    !validStatuses.includes(data.status)
+  ) {
+    return next({
+      status: 400,
+      message:
+        "Order must have a status of pending, preparing, out-for-delivery, delivered",
+    });
+  }
+
+  next();
+}
+
+function isNotDelivered(request, response, next) {
+  if (request.order.status === "delivered") {
+    return next({
+      status: 400,
+      message: "A delivered order cannot be changed",
+    });
+  }
+
+  next();
+}
+
 // Handlers
 function list(request, response) {
   response.status(200).json({ data: orders });
@@ -157,6 +192,8 @@ module.exports = {
   hasMobileNumber,
   hasDishes,
   hasValidQuantities,
+  hasValidStatus,
+  isNotDelivered,
   list,
   create,
   read,

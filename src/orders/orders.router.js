@@ -22,6 +22,8 @@ router
     controller.orderExists,
     controller.hasMatchingId,
     ...validations,
+    controller.hasValidStatus,
+    controller.isNotDelivered,
     controller.update,
   )
   .delete(controller.orderExists, controller.isPending, controller.destroy);
