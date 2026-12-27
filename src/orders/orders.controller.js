@@ -69,6 +69,13 @@ function update(request, response) {
   response.status(200).json({ data: updatedOrder });
 }
 
+function destroy(request, response) {
+  const index = orders.indexOf(request.order);
+  orders.splice(index, 1);
+
+  response.status(204).end();
+}
+
 module.exports = {
   orderExists,
   hasMatchingId,
@@ -76,4 +83,5 @@ module.exports = {
   create,
   read,
   update,
+  destroy,
 };
