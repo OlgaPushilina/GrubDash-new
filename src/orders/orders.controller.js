@@ -48,6 +48,68 @@ function isPending(request, response, next) {
   next();
 }
 
+function hasDeliverTo(request, response, next) {
+  const data = request.body && request.body.data;
+
+  if (
+    !data ||
+    typeof data.deliverTo !== "string" ||
+    data.deliverTo.trim() === ""
+  ) {
+    return next({
+      status: 400,
+      message: "Order must include a deliverTo",
+    });
+  }
+
+  next();
+}
+
+function hasMobileNumber(request, response, next) {
+  const data = request.body && request.body.data;
+
+  if (
+    !data ||
+    typeof data.mobileNumber !== "string" ||
+    data.mobileNumber.trim() === ""
+  ) {
+    return next({
+      status: 400,
+      message: "Order must include a mobileNumber",
+    });
+  }
+
+  next();
+}
+
+function hasDishes(request, response, next) {
+  const data = request.body && request.body.data;
+
+  if (!data || !Array.isArray(data.dishes) || data.dishes.length === 0) {
+    return next({
+      status: 400,
+      message: "Order must include at least one dish",
+    });
+  }
+
+  next();
+}
+
+function hasValidQuantities(request, response, next) {
+  const dishes = request.body.data.dishes;
+
+  for (const [index, dish] of dishes.entries()) {
+    if (!dish || !Number.isInteger(dish.quantity) || dish.quantity <= 0) {
+      return next({
+        status: 400,
+        message: `dish ${index} must have a quantity that is an integer greater than 0`,
+      });
+    }
+  }
+
+  next();
+}
+
 // Handlers
 function list(request, response) {
   response.status(200).json({ data: orders });
@@ -91,6 +153,10 @@ module.exports = {
   orderExists,
   hasMatchingId,
   isPending,
+  hasDeliverTo,
+  hasMobileNumber,
+  hasDishes,
+  hasValidQuantities,
   list,
   create,
   read,
